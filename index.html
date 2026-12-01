@@ -1,0 +1,557 @@
+<!doctype html><html><head><meta charset='utf-8'><title>gsgsol.com Website Audit by Mago Labs</title><style>@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink:#0D0D0D; --slate:#6F6E6A; --soft:#A8A6A0; --paper:#FAFAF8; --hair:#E4E1D9; --amber:#FFC53D; --stone:#F3F1EC; }
+body { font-family: 'Poppins', sans-serif; color: var(--ink); background:#fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width:210mm; height:297mm; position:relative; overflow:hidden; page-break-after:always; background:#fff; padding:15mm 16mm 0 16mm; }
+.chrome { display:flex; justify-content:space-between; align-items:center; padding-bottom:5mm; border-bottom:1px solid var(--hair); }
+.logo-s { height:7.5mm; }
+.logo-l { height:12mm; }
+.eyebrow, .mono-l, .foot, .tag, .mono, .glabel, .cap, .sev, .s-url { font-family:'DejaVu Sans Mono', monospace; }
+.eyebrow { font-size:8.5px; letter-spacing:.14em; color:var(--slate); font-weight:700; }
+.content { padding-top:8mm; }
+.foot { position:absolute; left:16mm; right:16mm; bottom:9mm; display:flex; justify-content:space-between; font-size:8px; letter-spacing:.14em; color:var(--soft); border-top:1px solid var(--hair); padding-top:3mm; font-weight:700; }
+.tag { display:flex; align-items:center; gap:8px; font-size:9px; letter-spacing:.16em; font-weight:700; margin-bottom:4mm; }
+.tag i { width:9px; height:9px; background:var(--amber); display:inline-block; }
+h1 { font-size:40px; line-height:1.12; font-weight:700; letter-spacing:-.02em; }
+h2 { font-size:25px; line-height:1.2; font-weight:700; letter-spacing:-.015em; margin-bottom:4mm; }
+.hl { background-color:#FFC53D; padding:0 4px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.body { font-size:11.5px; line-height:1.6; color:var(--slate); margin-bottom:5mm; max-width:160mm; }
+.body.small, .small { font-size:10px; }
+.lead { font-size:14px; line-height:1.6; color:var(--slate); max-width:150mm; }
+.mono-l { font-size:8.5px; letter-spacing:.14em; font-weight:700; color:var(--slate); margin-bottom:2.5mm; }
+.mt { margin-top:6mm; }
+.mono { font-size:9.5px; color:var(--slate); line-height:1.6; }
+.takeaway { margin-top:7mm; border-left:4px solid var(--amber); padding:2mm 0 2mm 5mm; font-size:13px; font-weight:600; line-height:1.5; max-width:165mm; }
+
+/* cover */
+.cover { padding:18mm 18mm 0 18mm; }
+.cover-top { display:flex; justify-content:space-between; align-items:center; }
+.cover-main { margin-top:22mm; }
+.kicker { font-family:'DejaVu Sans Mono', monospace; font-size:10px; letter-spacing:.12em; color:var(--slate); margin-bottom:6mm; text-transform:uppercase; font-weight:700; }
+.cover .lead { margin-top:7mm; }
+.cover-img { margin-top:12mm; }
+.cover-img img { width:100%; border-radius:10px; border:1px solid var(--hair); display:block; }
+.cap { font-size:8px; color:var(--soft); margin-top:2.5mm; letter-spacing:.06em; }
+.cover-meta, .contact { position:absolute; left:18mm; right:18mm; bottom:16mm; display:grid; grid-template-columns:repeat(4,1fr); gap:5mm; border-top:1px solid var(--ink); padding-top:5mm; }
+.cover-meta div, .contact div { font-size:11px; font-weight:600; line-height:1.4; }
+.cover-meta span, .contact span { display:block; font-family:'DejaVu Sans Mono', monospace; font-size:7.5px; letter-spacing:.14em; color:var(--slate); margin-bottom:1.5mm; font-weight:700; }
+
+/* gauges */
+.gauge { text-align:center; }
+.gauge svg { display:block; margin:0 auto; }
+.glabel { font-size:8.5px; letter-spacing:.06em; color:var(--slate); margin-top:1.5mm; font-weight:700; }
+.glance { display:grid; grid-template-columns:62mm 1fr; gap:10mm; align-items:center; background:var(--stone); border-radius:12px; padding:7mm 8mm; }
+.overall .glabel { font-size:9px; }
+.ov-note { font-size:9.5px; color:var(--slate); text-align:center; margin-top:1mm; }
+.sevrow { display:grid; grid-template-columns:20mm 1fr 10mm; align-items:center; gap:4mm; margin-bottom:3.5mm; }
+.sevrow b { font-size:18px; text-align:right; }
+.sevbar { height:9px; background:#fff; border-radius:9px; overflow:hidden; }
+.sevbar i { display:block; height:100%; border-radius:9px; }
+.b-critical { background:var(--ink); } .b-high { background:var(--amber); } .b-medium { background:#F3DFA6; } .b-low { background:#D9D6CE; }
+.sev { display:inline-block; font-size:7.5px; letter-spacing:.1em; font-weight:700; padding:1.2mm 2mm; border-radius:3px; text-transform:uppercase; vertical-align:middle; white-space:nowrap; }
+.sev-critical { background:var(--ink); color:#fff; } .sev-high { background:var(--amber); color:var(--ink); } .sev-medium { background:#FBEFCB; color:#6B5310; } .sev-low { background:#EFEDE7; color:var(--slate); }
+.stats4 { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:7mm; }
+.stats4 div, .mini-stats div, .proof div, .big3 div, .sum3 div { border-top:3px solid var(--ink); padding-top:3mm; }
+.stats4 b, .proof b { font-size:30px; display:block; line-height:1.1; letter-spacing:-.02em; }
+.stats4 small, .huge small { font-size:15px; color:var(--soft); font-weight:600; }
+.stats4 span, .mini-stats span, .proof span, .big3 span, .sum3 span { display:block; font-size:9.5px; color:var(--slate); line-height:1.45; margin-top:1.5mm; }
+
+/* psi */
+.psi { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:5mm; }
+.psi-col { background:var(--stone); border-radius:12px; padding:5mm; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1mm; }
+.g4 .gauge svg { width:60px; height:60px; }
+.g4 .glabel { font-size:7.5px; letter-spacing:.02em; }
+.psi-col { min-width:0; }
+.legend { display:flex; gap:6mm; margin:3.5mm 0 4mm; font-size:8.5px; color:var(--slate); flex-wrap:wrap; }
+.legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+.legend.sm { margin-top:3mm; }
+table { border-collapse:collapse; width:100%; }
+.mean th, .reg th { text-align:left; font-family:'DejaVu Sans Mono', monospace; font-size:8px; letter-spacing:.12em; color:var(--slate); padding:2mm 3mm; border-bottom:1.5px solid var(--ink); }
+.mean td { font-size:10px; line-height:1.5; padding:2.6mm 3mm; border-bottom:1px solid var(--hair); vertical-align:top; color:#333; }
+.mean td:first-child { width:46mm; color:var(--ink); }
+.src { margin-top:5mm; }
+.src img { width:100%; display:block; border:1px solid var(--hair); border-radius:6px; margin-bottom:2mm; }
+
+/* scorecard */
+.scorecard { margin-top:4mm; }
+.sc-row { display:grid; grid-template-columns:72mm 1fr 18mm; gap:6mm; align-items:center; padding:4.2mm 0; border-bottom:1px solid var(--hair); }
+.sc-name { font-size:12.5px; font-weight:600; }
+.sc-name span { display:block; font-size:9.5px; color:var(--slate); font-weight:400; margin-top:.5mm; }
+.sc-bar { height:12px; background:var(--stone); border-radius:12px; overflow:hidden; }
+.sc-bar i { display:block; height:100%; border-radius:12px; }
+.sc-bar .bad { background:var(--ink); } .sc-bar .mid { background:var(--amber); } .sc-bar .ok { background:#12A150; }
+.sc-num { font-size:22px; font-weight:700; text-align:right; }
+.sc-num small { font-size:11px; color:var(--soft); }
+
+/* screenshots */
+.shot { position:relative; border-radius:10px; overflow:visible; border:1px solid var(--hair); margin:2mm 0 6mm; }
+.shot img { width:100%; display:block; border-radius:10px; }
+.box { position:absolute; border:3px solid var(--amber); border-radius:5px; box-shadow:0 0 0 1px rgba(13,13,13,.35); }
+.num { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--ink); color:#fff; font-size:11px; font-weight:700; border:2px solid var(--amber); flex-shrink:0; }
+.box .num { position:absolute; }
+.num.tl { left:-12px; top:-12px; } .num.tr { right:-12px; top:-12px; }
+.num.static { position:static; }
+.fl { display:grid; gap:3.2mm; }
+.fl.two-col { grid-template-columns:1fr 1fr; gap:4mm 7mm; margin-top:5mm; }
+.fi { display:flex; gap:3.5mm; align-items:flex-start; }
+.fi-t { font-size:11.5px; font-weight:600; line-height:1.35; }
+.fi-t .sev { margin-left:1.5mm; }
+.fi-d { font-size:9.8px; color:var(--slate); line-height:1.5; margin-top:.8mm; }
+.why { margin-top:6mm; background:var(--stone); border-radius:10px; padding:4.5mm 6mm; display:grid; grid-template-columns:30mm 1fr; gap:4mm; align-items:center; }
+.why-l { font-family:'DejaVu Sans Mono', monospace; font-size:8px; letter-spacing:.14em; font-weight:700; border-left:4px solid var(--amber); padding-left:3mm; }
+.why-t { font-size:11px; line-height:1.55; }
+.mob { display:grid; grid-template-columns:78mm 1fr; gap:9mm; align-items:start; }
+.shot.phone { margin:0; border-radius:16px; border:6px solid var(--ink); }
+.shot.phone img { border-radius:10px; }
+.mob-r .why { grid-template-columns:1fr; }
+.mini-stats { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:6mm; }
+.mini-stats b { font-size:28px; display:block; line-height:1.1; }
+
+/* credentials */
+.two { display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
+.card { background:var(--stone); border-radius:12px; padding:5mm; }
+.chips { display:flex; flex-wrap:wrap; gap:1.8mm; }
+.chip { font-size:9.5px; font-weight:600; background:#fff; border:1px solid var(--hair); border-radius:20px; padding:1.3mm 3mm; }
+.where { font-size:9.5px; color:var(--slate); line-height:1.5; margin-top:4mm; border-top:1px solid var(--hair); padding-top:3mm; }
+.where b { color:var(--ink); }
+.proof { display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:7mm; }
+.proof b { font-size:24px; }
+
+/* menu */
+.menu { display:flex; flex-wrap:wrap; gap:1.8mm; background:var(--stone); border-radius:12px; padding:5mm; }
+.mi { font-size:9px; font-weight:500; background:#EFEDE7; border:1px solid #D9D6CE; border-radius:4px; padding:1.2mm 2.4mm; }
+.m-dead { background:var(--ink); color:#fff; border-color:var(--ink); }
+.m-odd { background:var(--amber); border-color:var(--amber); }
+
+/* inventory */
+.inv-row { display:grid; grid-template-columns:62mm 1fr 10mm; gap:4mm; align-items:center; padding:2mm 0; }
+.inv-n { font-size:10.5px; font-weight:500; }
+.inv-bar { height:12px; background:var(--stone); border-radius:3px; overflow:hidden; }
+.inv-bar i { display:block; height:100%; }
+.i-keep { background:#D9D6CE; } .i-bad { background:var(--ink); } .i-warn { background:var(--amber); }
+.inv-row b { font-size:13px; text-align:right; }
+.tbl td { font-size:10px; padding:2.2mm 2mm; border-bottom:1px solid var(--hair); vertical-align:top; line-height:1.45; }
+.tbl td:first-child { width:34mm; }
+.tbl td.mono { font-size:9px; }
+
+/* accessibility */
+.acc { display:grid; grid-template-columns:70mm 1fr; gap:8mm; }
+.huge { font-size:78px; font-weight:700; line-height:1; letter-spacing:-.04em; }
+.huge small { font-size:30px; }
+.huge-t { font-size:12px; line-height:1.5; margin-top:2mm; font-weight:500; }
+.outline { background:var(--stone); border-radius:10px; padding:4mm; }
+.ol { font-size:9.5px; padding:1.1mm 0; display:flex; gap:2.5mm; align-items:center; }
+.ol span { font-family:'DejaVu Sans Mono', monospace; font-size:8px; font-weight:700; background:#fff; border:1px solid var(--hair); padding:.4mm 1.5mm; border-radius:3px; }
+.ol-jump span, .ol-odd span { background:var(--amber); border-color:var(--amber); }
+.ol-dup span { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* serp */
+.serp { border:1px solid var(--hair); border-radius:10px; padding:4.5mm 5.5mm; margin-bottom:4mm; font-family:Arial, sans-serif; }
+.s-url { font-size:9.5px; color:#4D5156; margin-bottom:1mm; }
+.s-title { font-size:16px; color:#1A0DAB; margin-bottom:1mm; }
+.s-desc { font-size:10.5px; color:#4D5156; line-height:1.5; }
+.s-note { font-family:'Poppins'; font-size:9.5px; color:var(--ink); margin-top:2.5mm; border-left:3px solid var(--amber); padding-left:3mm; line-height:1.45; }
+mark { background:var(--amber); color:var(--ink); padding:0 2px; }
+.code { background:var(--stone); border-radius:10px; padding:4.5mm; }
+pre { font-family:'DejaVu Sans Mono', monospace; font-size:9px; line-height:1.6; background:#fff; border:1px solid var(--hair); border-radius:6px; padding:3mm; white-space:pre-wrap; }
+
+/* speed */
+.big3 { display:grid; grid-template-columns:repeat(3,1fr); gap:5mm; }
+.big3 b { font-size:44px; display:block; line-height:1.05; letter-spacing:-.03em; }
+.libs td { font-size:10px; }
+.libs td:first-child { width:38mm; }
+.libs td:nth-child(2) { width:32mm; }
+.pill { font-family:'DejaVu Sans Mono', monospace; font-size:8.5px; font-weight:700; background:var(--amber); padding:.8mm 2.2mm; border-radius:20px; white-space:nowrap; }
+.alert { margin-top:6mm; border:1.5px solid var(--ink); border-radius:10px; padding:4.5mm 5.5mm; font-size:10.5px; line-height:1.55; }
+
+/* content */
+.cmp th { text-align:left; font-family:'DejaVu Sans Mono', monospace; font-size:8px; letter-spacing:.12em; color:var(--slate); padding:2mm 3mm; border-bottom:1.5px solid var(--ink); }
+.cmp td { font-size:10.5px; padding:3mm; border-bottom:1px solid var(--hair); line-height:1.45; vertical-align:top; }
+.cmp td:first-child { font-weight:600; width:50mm; }
+.cmp td.x { background:#FFF7E0; }
+.typos { display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm; }
+.typos div { border-bottom:1px solid var(--hair); padding-bottom:2.5mm; }
+.typos s { font-family:'DejaVu Sans Mono', monospace; font-size:11px; font-weight:700; text-decoration:none; display:inline-block; background:#FFF7E0; border-bottom:3px solid var(--amber); padding:.8mm 2mm; margin-bottom:1.5mm; }
+.typos span { display:block; }
+.typos span { font-size:9.3px; color:var(--slate); }
+
+/* buyers */
+.buyers { display:grid; grid-template-columns:repeat(3,1fr); gap:4.5mm; }
+.buyer { background:var(--stone); border-radius:12px; padding:5mm; }
+.b-h { font-size:12.5px; font-weight:700; line-height:1.3; margin-bottom:4mm; min-height:10mm; }
+.buyer ul { list-style:none; margin-bottom:4mm; }
+.buyer li { font-size:9.5px; line-height:1.4; padding:1mm 0 1mm 4mm; position:relative; }
+.buyer li::before { content:""; position:absolute; left:0; top:2.6mm; width:2.2mm; height:2px; background:var(--amber); }
+.buyer p { font-size:9.5px; line-height:1.5; color:var(--slate); }
+
+/* register */
+.dense .content { padding-top:6mm; }
+.reg td { padding:1.8mm 2mm; border-bottom:1px solid var(--hair); vertical-align:top; font-size:9px; line-height:1.35; }
+.reg td b { font-weight:600; font-size:10px; }
+.rd { color:var(--slate); font-size:9px; margin-top:.3mm; }
+.reg td.ar { font-size:8.3px; color:var(--slate); width:30mm; }
+.reg td:first-child { width:7mm; }
+.reg td:nth-child(2) { width:19mm; }
+.sevkey { margin-top:8mm; display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm; font-size:9.5px; color:var(--slate); }
+.sevkey .sev { margin-right:2mm; width:19mm; text-align:center; }
+
+/* close */
+.close { padding:18mm 18mm 0 18mm; }
+.close-main { margin-top:28mm; }
+.close h2 { font-size:34px; line-height:1.18; margin-bottom:7mm; }
+.sum3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6mm; margin-top:12mm; }
+.sum3 b { font-size:46px; display:block; line-height:1.05; }
+.next { margin-top:14mm; background:var(--stone); border-radius:12px; padding:6mm 7mm; font-size:12.5px; line-height:1.6; border-left:5px solid var(--amber); }
+.close .contact { bottom:30mm; }
+.fine { position:absolute; left:18mm; right:18mm; bottom:12mm; font-size:8px; color:var(--soft); line-height:1.5; }
+</style><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.png">
+<style>
+@media screen {
+ body{background:#ECEAE4;}
+ .page{margin:20px auto;box-shadow:0 10px 40px rgba(13,13,13,.10);border-radius:4px;}
+ .dl{position:sticky;top:0;z-index:10;background:#0D0D0D;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;font-family:Poppins,sans-serif;font-size:13px;}
+ .dl span{opacity:.85}
+ .dl a{background:#FFC53D;color:#0D0D0D;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:30px;white-space:nowrap;}
+}
+@media print{.dl{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body><div class="dl"><span>gsgsol.com Website Audit by Mago Labs</span><a href="GSG_Website_Audit_Mago_Labs.pdf" download>Download PDF</a></div><section class="page cover">
+<div class="cover-top"><img class="logo-l" src="logo.png"><span class="eyebrow">WEBSITE AUDIT · DECEMBER 2026</span></div>
+<div class="cover-main">
+  <div class="kicker">Prepared for Global Solutions Group, Inc.</div>
+  <h1>Your credentials are <span style="white-space:nowrap">world-class.</span><br>Your website <span class="hl">doesn't show it.</span></h1>
+  <p class="lead">A complete audit of gsgsol.com: first impression, structure, accessibility, search visibility, speed, content and enquiries.</p>
+</div>
+<div class="cover-img"><img src="hero-desktop.png"><div class="cap">gsgsol.com homepage as Google sees it, 1 December 2026</div></div>
+<div class="cover-meta">
+  <div><span>WEBSITE</span>gsgsol.com</div>
+  <div><span>REVIEWED</span>1 December 2026</div>
+  <div><span>ISSUES FOUND</span>55</div>
+  <div><span>PREPARED BY</span>Burhanuddin Kapasi, Mago Labs</div>
+</div>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>AT A GLANCE</div>
+<h2>GSG is a top-tier federal prime. <span class="hl">The website reads like a generic IT vendor.</span></h2>
+<p class="body">We reviewed the homepage and key inner pages, every page in the sitemaps (96 pages, plus 22 testimonial pages, 5 blog posts and job openings), the page code, metadata, structured data, every script and stylesheet, and Google PageSpeed results on mobile and desktop.</p>
+<div class="glance">
+  <div class="overall"><div class="gauge"><svg width="150" height="150" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#E5484D" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="153.3" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">39</text>
+</svg><div class="glabel">Overall website score</div></div><div class="ov-note">out of 100, across 8 areas</div></div>
+  <div class="sevbox"><div class="mono-l">55 ISSUES FOUND</div><div class="sevrow"><span class="sev sev-critical">Critical</span><div class="sevbar"><i class="b-critical" style="width:14%"></i></div><b>3</b></div><div class="sevrow"><span class="sev sev-high">High</span><div class="sevbar"><i class="b-high" style="width:86%"></i></div><b>18</b></div><div class="sevrow"><span class="sev sev-medium">Medium</span><div class="sevbar"><i class="b-medium" style="width:100%"></i></div><b>21</b></div><div class="sevrow"><span class="sev sev-low">Low</span><div class="sevbar"><i class="b-low" style="width:62%"></i></div><b>13</b></div></div>
+</div>
+<div class="stats4">
+  <div><b>56</b><span>Mobile performance score on Google PageSpeed</span></div>
+  <div><b>91<small>/99</small></b><span>Homepage images with no alt text for screen readers</span></div>
+  <div><b>22<small>/96</small></b><span>Pages in the main sitemap Google should not be indexing</span></div>
+  <div><b>~40</b><span>Links in the main menu, six with no page behind them</span></div>
+</div>
+<div class="takeaway">The good news: the substance is already there. Strong service pages, real agency testimonials and rare certifications. The website just hides them.</div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>01</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>GOOGLE PAGESPEED INSIGHTS</div>
+<h2>Google rates the site <span class="hl">below the passing line</span> on 3 of 4 measures.</h2>
+<p class="body">These scores come straight from Google's own testing tool, run on 1 December 2026. Anything under 90 is flagged by Google as needing improvement.</p>
+<div class="psi">
+  <div class="psi-col"><div class="mono-l">MOBILE</div><div class="g4"><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#F5A524" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="110.6" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">56</text>
+</svg><div class="glabel">Performance</div></div><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#F5A524" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="100.5" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">60</text>
+</svg><div class="glabel">Accessibility</div></div><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#12A150" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="10.1" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">96</text>
+</svg><div class="glabel">Best Practices</div></div><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#F5A524" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="77.9" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">69</text>
+</svg><div class="glabel">SEO</div></div></div></div>
+  <div class="psi-col"><div class="mono-l">DESKTOP</div><div class="g4"><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#F5A524" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="98.0" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">61</text>
+</svg><div class="glabel">Performance</div></div><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#F5A524" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="95.5" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">62</text>
+</svg><div class="glabel">Accessibility</div></div><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#12A150" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="20.1" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">92</text>
+</svg><div class="glabel">Best Practices</div></div><div class="gauge"><svg width="96" height="96" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#EFEDE7" stroke-width="8"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#F5A524" stroke-width="8" stroke-linecap="round"
+ stroke-dasharray="251.3" stroke-dashoffset="77.9" transform="rotate(-90 50 50)"/>
+<text x="50" y="57" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="24" fill="#0D0D0D">69</text>
+</svg><div class="glabel">SEO</div></div></div></div>
+</div>
+<div class="legend"><span><i style="background:#E5484D"></i>0 to 49 poor</span><span><i style="background:#F5A524"></i>50 to 89 needs improvement</span><span><i style="background:#12A150"></i>90 to 100 good</span></div>
+<table class="mean">
+<tr><th>Score</th><th>What it means for GSG</th></tr>
+<tr><td><b>Performance 56 / 61</b></td><td>The page is slow to become usable, especially on phones and on busy agency networks. Slow pages lose visitors before they read a word.</td></tr>
+<tr><td><b>Accessibility 60 / 62</b></td><td>Google's automated check alone finds barriers for screen reader and keyboard users. For a company that serves federal agencies under Section 508, this is the most sensitive score.</td></tr>
+<tr><td><b>SEO 69 / 69</b></td><td>Basic search signals are missing or weak, so service pages compete poorly for searches like "CMMC assessment services" or "8(a) cybersecurity contractor".</td></tr>
+<tr><td><b>Agentic Browsing 2 of 4</b></td><td>Google's newest check for how well AI assistants and agents can read and use the site. Only half the checks pass.</td></tr>
+</table>
+<div class="src"><img src="psi-mobile.png"><img src="psi-desktop.png"><div class="cap">Source: Google PageSpeed Insights for gsgsol.com, mobile (top) and desktop (bottom).</div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>02</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>SCORECARD</div>
+<h2>Eight areas. <span class="hl">Seven need work.</span></h2>
+<p class="body">Each area is scored out of 10 from this review. The scores reflect how well the website supports winning federal, state, local and enterprise work today.</p>
+<div class="scorecard"><div class="sc-row"><div class="sc-name">Accessibility (Section 508)<span>91 of 99 images lack alt text, no H1, overlay widget</span></div>
+<div class="sc-bar"><i style="width:20%" class="bad"></i></div><div class="sc-num">2<small>/10</small></div></div><div class="sc-row"><div class="sc-name">Enquiries and conversion<span>No primary action, one path for three buyers</span></div>
+<div class="sc-bar"><i style="width:30%" class="bad"></i></div><div class="sc-num">3<small>/10</small></div></div><div class="sc-row"><div class="sc-name">First impression and positioning<span>Credentials and contract vehicles not visible</span></div>
+<div class="sc-bar"><i style="width:30%" class="bad"></i></div><div class="sc-num">3<small>/10</small></div></div><div class="sc-row"><div class="sc-name">Navigation and structure<span>About 40 menu links, duplicate and test pages</span></div>
+<div class="sc-bar"><i style="width:30%" class="bad"></i></div><div class="sc-num">3<small>/10</small></div></div><div class="sc-row"><div class="sc-name">Search visibility (SEO)<span>Weak titles, old domain, thin schema</span></div>
+<div class="sc-bar"><i style="width:40%" class="bad"></i></div><div class="sc-num">4<small>/10</small></div></div><div class="sc-row"><div class="sc-name">Speed and code<span>56 mobile score, 28 scripts, no lazy loading</span></div>
+<div class="sc-bar"><i style="width:40%" class="bad"></i></div><div class="sc-num">4<small>/10</small></div></div><div class="sc-row"><div class="sc-name">Content accuracy<span>Conflicting numbers, typos, two email domains</span></div>
+<div class="sc-bar"><i style="width:50%" class="mid"></i></div><div class="sc-num">5<small>/10</small></div></div><div class="sc-row"><div class="sc-name">Content depth<span>Detailed service pages and real agency testimonials</span></div>
+<div class="sc-bar"><i style="width:70%" class="ok"></i></div><div class="sc-num">7<small>/10</small></div></div></div>
+<div class="takeaway">Content depth is the strength to build on. Everything else stands between that content and the buyers who need to see it.</div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>03</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>01 · FIRST IMPRESSION, DESKTOP</div>
+<h2>A contracting officer gets five seconds. <span class="hl">This is what they see.</span></h2>
+<div class="shot">
+  <img src="hero-desktop.png">
+  <div class="box" style="left:1.5%;top:17%;width:28.5%;height:19%"><b class="num tl">1</b></div>
+  <div class="box" style="left:1.8%;top:36%;width:15.5%;height:6.5%"><b class="num tr">2</b></div>
+  <div class="box" style="left:18.5%;top:10%;width:6%;height:4.5%"><b class="num tr">3</b></div>
+  <div class="box" style="left:0.5%;top:41%;width:5%;height:19.5%"><b class="num tr">4</b></div>
+  <div class="box" style="left:45.5%;top:76.5%;width:8.5%;height:5.5%"><b class="num tl">5</b></div>
+</div>
+<div class="fl"><div class="fi"><b class="num static">1</b><div><div class="fi-t">&quot;Welcome to GSG&quot; <span class="sev sev-critical">Critical</span></div><div class="fi-d">The largest words on the page say nothing about cybersecurity, AI, federal work or any credential.</div></div></div><div class="fi"><b class="num static">2</b><div><div class="fi-t">&quot;Read More&quot; is the only action <span class="sev sev-high">High</span></div><div class="fi-d">No way to request a capability statement, talk to an advisor or find a contract vehicle.</div></div></div><div class="fi"><b class="num static">3</b><div><div class="fi-t">Menu breaks onto two lines <span class="sev sev-medium">Medium</span></div><div class="fi-d">&quot;Events&quot; drops below the main menu at standard laptop width.</div></div></div><div class="fi"><b class="num static">4</b><div><div class="fi-t">Side tab covers the hero <span class="sev sev-low">Low</span></div><div class="fi-d">A sticky &quot;Contact Us&quot; tab overlaps the photo and headline area.</div></div></div><div class="fi"><b class="num static">5</b><div><div class="fi-t">Five rotating slides <span class="sev sev-high">High</span></div><div class="fi-d">Most visitors only ever see the first one. The Salesforce slide&#x27;s button has no link.</div></div></div></div>
+<div class="why"><div class="why-l">WHY IT MATTERS</div><div class="why-t">Federal buyers shortlist fast. If the first screen doesn't say <b>8(a), WOSB, CMMC Level 2, STARS III</b>, the visitor has to go hunting, and most won't.</div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>04</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>02 · FIRST IMPRESSION, MOBILE</div>
+<h2>On a phone, the message <span class="hl">gets even harder to read.</span></h2>
+<div class="mob">
+  <div class="shot phone">
+    <img src="hero-mobile.png">
+    <div class="box" style="left:5%;top:9%;width:40%;height:14%"><b class="num tl">1</b></div>
+    <div class="box" style="left:3%;top:30%;width:94%;height:12%"><b class="num tr">2</b></div>
+    <div class="box" style="left:3%;top:91%;width:15%;height:8%"><b class="num tr">3</b></div>
+  </div>
+  <div class="mob-r">
+  <div class="fl"><div class="fi"><b class="num static">1</b><div><div class="fi-t">Headline and button sit on a face <span class="sev sev-medium">Medium</span></div><div class="fi-d">&quot;Welcome to GSG&quot; and &quot;Read More&quot; overlap the photo, with low contrast against a busy image.</div></div></div><div class="fi"><b class="num static">2</b><div><div class="fi-t">Empty gap under the hero <span class="sev sev-low">Low</span></div><div class="fi-d">Visitors scroll through blank space before reaching any content.</div></div></div><div class="fi"><b class="num static">3</b><div><div class="fi-t">Accessibility button covers the text <span class="sev sev-medium">Medium</span></div><div class="fi-d">The floating icon sits on top of the About paragraph.</div></div></div></div>
+  <div class="mini-stats">
+    <div><b>56</b><span>Mobile performance score</span></div>
+    <div><b>60</b><span>Mobile accessibility score</span></div>
+  </div>
+  <div class="why"><div class="why-l">WHY IT MATTERS</div><div class="why-t">Decision makers often first check a vendor on their phone, between meetings or after an industry event. The mobile page is the real first impression.</div></div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>05</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>03 · HIDDEN STRENGTHS</div>
+<h2>GSG holds credentials most competitors would lead with. <span class="hl">The homepage barely mentions them.</span></h2>
+<div class="two">
+  <div class="card">
+    <div class="mono-l">CERTIFICATIONS AND STATUS · 13</div>
+    <div class="chips"><span class="chip">SBA 8(a)</span><span class="chip">WOSB</span><span class="chip">EDWOSB</span><span class="chip">MBE (MMSDC/NMSDC)</span><span class="chip">SBE</span><span class="chip">SDB</span><span class="chip">DBE</span><span class="chip">ISO 27001</span><span class="chip">ISO 9001</span><span class="chip">ISO 20000</span><span class="chip">CMMI Services ML3</span><span class="chip">SOC 2 Type II</span><span class="chip">CMMC Level 2</span></div>
+    <div class="where"><b>Where they appear today:</b> listed on the About page. On the homepage, only 4 unlabelled logo images.</div>
+  </div>
+  <div class="card">
+    <div class="mono-l">CONTRACT VEHICLES AND PROGRAMS · 13</div>
+    <div class="chips"><span class="chip">GSA 8(a) STARS III</span><span class="chip">GSA MAS IT 70</span><span class="chip">GSA OASIS+</span><span class="chip">HACS SIN 54151HACS</span><span class="chip">GSA Schedule 36</span><span class="chip">GSA Schedule 736</span><span class="chip">NASA SEWP VI</span><span class="chip">Navy SeaPort NxG</span><span class="chip">FAA eFAST</span><span class="chip">NCPA</span><span class="chip">Michigan CyberSmart</span><span class="chip">OMNIA</span><span class="chip">State of Texas</span></div>
+    <div class="where"><b>Where they appear today:</b> inside the Contract Vehicle drop-down menu and on the About page. Not on the homepage.</div>
+  </div>
+</div>
+<div class="proof"><div><b>2003</b><span>Founded in Michigan</span></div><div><b>35+</b><span>Federal agencies supported (About page)</span></div><div><b>60+</b><span>CMMC engagements</span></div><div><b>24x7x365</b><span>U.S.-based SOC and NOC</span></div></div>
+<p class="body small" style="margin-top:4mm">These proof points are spread across About, CMMC and the homepage, and never appear together.</p>
+<div class="fl two-col"><div class="fi"><b class="num static">1</b><div><div class="fi-t">Credentials not stated in words <span class="sev sev-critical">Critical</span></div><div class="fi-d">Logos without text can&#x27;t be read by search engines, screen readers or a buyer skimming.</div></div></div><div class="fi"><b class="num static">2</b><div><div class="fi-t">Contract vehicles missing <span class="sev sev-high">High</span></div><div class="fi-d">The fastest way for a contracting officer to buy is hidden.</div></div></div><div class="fi"><b class="num static">3</b><div><div class="fi-t">Lead services missing <span class="sev sev-high">High</span></div><div class="fi-d">AI and Data Solutions and Managed IT lead the About page, but not the homepage.</div></div></div><div class="fi"><b class="num static">4</b><div><div class="fi-t">Proof points scattered <span class="sev sev-medium">Medium</span></div><div class="fi-d">Since 2003, 60+ CMMC engagements and a 24x7 U.S. SOC/NOC never appear together.</div></div></div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>06</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>04 · NAVIGATION</div>
+<h2>41 menu links in one dropdown. <span class="hl">Hard to scan, with no overview pages.</span></h2>
+<p class="body">Every link in GSG's main menu, in order. A buyer looking for one service has to scan all of them.</p>
+<div class="menu"><span class="mi ">About Us</span><span class="mi m-dead">Services</span><span class="mi ">AI Services</span><span class="mi m-dead">Cybersecurity</span><span class="mi ">Cybersecurity Assessments and Testing</span><span class="mi ">Compliance Consulting</span><span class="mi ">Managed Security Services</span><span class="mi ">Virtual CISO</span><span class="mi ">Digital Transformation</span><span class="mi ">Application Modernization</span><span class="mi ">Salesforce</span><span class="mi ">ServiceNow</span><span class="mi ">Laserfiche ECM</span><span class="mi ">Document Management</span><span class="mi ">Enterprise Integrated Security</span><span class="mi ">SMART Security Surveillance</span><span class="mi ">IoT and Automotive Security</span><span class="mi ">Professional Services</span><span class="mi ">CMMC Assessment</span><span class="mi ">Clients</span><span class="mi m-dead">Contract Vehicle</span><span class="mi m-dead">Federal Government</span><span class="mi ">NASA SEWP VI</span><span class="mi ">GSA 8(a) STARS III</span><span class="mi ">GSA IT 70</span><span class="mi ">GSA OASIS+</span><span class="mi ">GSA Schedule 36</span><span class="mi ">GSA Schedule 736</span><span class="mi ">Navy SeaPort NxG</span><span class="mi ">FAA eFAST</span><span class="mi m-dead">State and Local Government</span><span class="mi ">Cybersmart</span><span class="mi ">State of Texas</span><span class="mi m-odd">OMNIA</span><span class="mi m-odd">OMNIA | Public Sector</span><span class="mi m-odd">Proposal #25-106</span><span class="mi ">Newsletter</span><span class="mi ">Blog</span><span class="mi m-dead">Careers</span><span class="mi ">Current Openings</span><span class="mi ">Events</span></div>
+<div class="legend"><span><i style="background:#0D0D0D"></i>Label only, no page behind it</span><span><i style="background:#FFC53D"></i>Duplicate or one-off item</span><span><i style="background:#EFEDE7;border:1px solid #D9D6CE"></i>Working link</span></div>
+<div class="fl two-col"><div class="fi"><b class="num static">1</b><div><div class="fi-t">About 40 links in one menu <span class="sev sev-high">High</span></div><div class="fi-d">Services, contract numbers, events and a single proposal share one list.</div></div></div><div class="fi"><b class="num static">2</b><div><div class="fi-t">No overview pages for main sections <span class="sev sev-medium">Medium</span></div><div class="fi-d">Six parents only open a dropdown. That relies on hover, so touch and keyboard access need checking, and there is no Services page to land on.</div></div></div><div class="fi"><b class="num static">3</b><div><div class="fi-t">A single proposal in the global menu <span class="sev sev-medium">Medium</span></div><div class="fi-d">&quot;Proposal #25-106 Comprehensive Cyber Solution&quot; is visible to every visitor.</div></div></div><div class="fi"><b class="num static">4</b><div><div class="fi-t">OMNIA listed twice <span class="sev sev-medium">Medium</span></div><div class="fi-d">Two menu items open the same page.</div></div></div><div class="fi"><b class="num static">5</b><div><div class="fi-t">Events filed under Careers <span class="sev sev-low">Low</span></div><div class="fi-d">Event pages are hard to find for partners and buyers.</div></div></div><div class="fi"><b class="num static">6</b><div><div class="fi-t">No path by buyer type <span class="sev sev-high">High</span></div><div class="fi-d">Federal, state and local, and enterprise buyers have no separate starting point.</div></div></div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>07</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>05 · SITE INVENTORY</div>
+<h2>96 pages listed for Google. <span class="hl">22 shouldn't be.</span></h2>
+<p class="body">Every page in GSG's main page sitemap, grouped by type. Grey bars are pages worth keeping; amber and black bars are pages that confuse search engines or visitors. Separate sitemaps add 22 one-quote testimonial pages, 5 blog posts, 2 blog listing pages and the job openings, about 125 links in total.</p>
+<div class="inv"><div class="inv-row"><div class="inv-n">Core company and service pages</div><div class="inv-bar"><i class="i-keep" style="width:100%"></i></div><b>36</b></div><div class="inv-row"><div class="inv-n">Contract vehicles and programs</div><div class="inv-bar"><i class="i-keep" style="width:39%"></i></div><b>14</b></div><div class="inv-row"><div class="inv-n">Events and webinars</div><div class="inv-bar"><i class="i-keep" style="width:28%"></i></div><b>10</b></div><div class="inv-row"><div class="inv-n">Newsletters, blog and brochure</div><div class="inv-bar"><i class="i-keep" style="width:28%"></i></div><b>10</b></div><div class="inv-row"><div class="inv-n">Login, forms and utility pages</div><div class="inv-bar"><i class="i-bad" style="width:33%"></i></div><b>12</b></div><div class="inv-row"><div class="inv-n">Duplicate copies of other pages</div><div class="inv-bar"><i class="i-bad" style="width:19%"></i></div><b>7</b></div><div class="inv-row"><div class="inv-n">Job posts (3 from 2023)</div><div class="inv-bar"><i class="i-warn" style="width:11%"></i></div><b>4</b></div><div class="inv-row"><div class="inv-n">Test, old or prototype pages</div><div class="inv-bar"><i class="i-bad" style="width:8%"></i></div><b>3</b></div></div>
+<div class="legend"><span><i style="background:#D9D6CE"></i>Keep</span><span><i style="background:#FFC53D"></i>Review</span><span><i style="background:#0D0D0D"></i>Should not be indexed</span></div>
+<div class="mono-l mt">6 TOPICS WITH COMPETING PAGES</div>
+<table class="tbl"><tr><td><b>AI services</b></td><td class="mono">/ai-services/ · /ai_services/</td></tr><tr><td><b>Cybersecurity</b></td><td class="mono">/cybersecurity/ · /cyber-security/</td></tr><tr><td><b>About</b></td><td class="mono">/about/ · /about-gsg/</td></tr><tr><td><b>Laserfiche / ECM</b></td><td class="mono">/laserfiche/ · /enterprise-content-management-laserfiche/</td></tr><tr><td><b>ServiceNow</b></td><td class="mono">/service-now/ · /digital-transformation/service-now/ · /servicenowsolutions-consulting/</td></tr><tr><td><b>Salesforce</b></td><td class="mono">/salesforce-solutions-consulting/ · /digital-transformation/salesforce-development-and-implementation/</td></tr></table>
+<div class="mono-l mt">PUBLIC TEST AND OLD PAGES</div>
+<p class="mono small">/digital-transformation-test-page/ · /our-services-old/ · /accessdoc-prototype/ · /login/ · /register/ · /user-verification/ · /quote-template/ · /quote-list/ · /data-catalog/</p>
+<div class="why"><div class="why-l">WHY IT MATTERS</div><div class="why-t">When two pages cover the same service, Google has to guess which one to rank, and often ranks neither well. Test and login pages make the site look unfinished to anyone who lands on them.</div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>08</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>06 · ACCESSIBILITY AND SECTION 508</div>
+<h2>Built for Section 508 agencies, <span class="hl">but fails basic accessibility checks.</span></h2>
+<div class="acc">
+  <div class="acc-l">
+    <div class="huge">91<small>/99</small></div>
+    <div class="huge-t">images on the homepage have no alt text, including client logos and certification badges.</div>
+    <div class="mini-stats"><div><b>0</b><span>H1 headings on the homepage</span></div><div><b>60</b><span>Google accessibility score, mobile</span></div></div>
+  </div>
+  <div class="acc-r"><div class="mono-l">HOMEPAGE HEADING OUTLINE (EXTRACT)</div><div class="outline"><div class="ol ol-" style="margin-left:0px"><span>H2</span>Welcome to GSG</div><div class="ol ol-" style="margin-left:0px"><span>H2</span>Cybersecurity</div><div class="ol ol-" style="margin-left:0px"><span>H2</span>Laserfiche/ECM</div><div class="ol ol-" style="margin-left:0px"><span>H2</span>Salesforce</div><div class="ol ol-jump" style="margin-left:32px"><span>H4</span>GSG is a multifaceted technology company...</div><div class="ol ol-" style="margin-left:32px"><span>H4</span>our services</div><div class="ol ol-" style="margin-left:0px"><span>H2</span>Empower your business with our services.</div><div class="ol ol-" style="margin-left:32px"><span>H4</span>Cybersecurity</div><div class="ol ol-dup" style="margin-left:32px"><span>H4</span>Cybersecurity</div><div class="ol ol-odd" style="margin-left:0px"><span>H2</span>25 +</div><div class="ol ol-" style="margin-left:0px"><span>H2</span>We have worked for various organizations...</div><div class="ol ol-dup" style="margin-left:0px"><span>H2</span>We have worked for various organizations...</div><div class="ol ol-dup" style="margin-left:0px"><span>H2</span>We have worked for various organizations...</div><div class="ol ol-odd" style="margin-left:16px"><span>H3</span>Contact Form</div></div>
+  <div class="legend sm"><span><i style="background:#FFC53D"></i>Skipped level or odd heading</span><span><i style="background:#0D0D0D"></i>Repeated heading</span></div></div>
+</div>
+<div class="fl two-col"><div class="fi"><b class="num static">1</b><div><div class="fi-t">No H1 and a broken outline <span class="sev sev-high">High</span></div><div class="fi-d">Screen reader users navigate by headings. Here they jump from H2 to H4, and repeat.</div></div></div><div class="fi"><b class="num static">2</b><div><div class="fi-t">Overlay widget instead of fixes <span class="sev sev-high">High</span></div><div class="fi-d">UserWay loads on every page, but the code underneath still has the barriers.</div></div></div><div class="fi"><b class="num static">3</b><div><div class="fi-t">Moving content <span class="sev sev-medium">Medium</span></div><div class="fi-d">Hero and logo sliders and flip cards need visible pause and keyboard controls.</div></div></div><div class="fi"><b class="num static">4</b><div><div class="fi-t">Text captcha <span class="sev sev-medium">Medium</span></div><div class="fi-d">The contact form&#x27;s captcha can stop users with visual or cognitive impairments.</div></div></div></div>
+<div class="why"><div class="why-l">WHY IT MATTERS</div><div class="why-t">GSG serves agencies bound by Section 508, and the site offers complimentary accessibility testing. An evaluator who runs a quick check on gsgsol.com will notice.</div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>09</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>07 · SEARCH VISIBILITY</div>
+<h2>How GSG looks in Google <span class="hl">before anyone clicks.</span></h2>
+<p class="body">These previews are built from the exact title and description tags on gsgsol.com today.</p>
+<div class="serp">
+  <div class="s-url">gsgsol.com</div><div class="s-title">Home - GSG</div>
+  <div class="s-desc">Federal IT managed services, AI modernization, and cybersecurity from an 8(a) WOSB delivering secure, CMMC-ready systems aligned with ISO standards.</div>
+  <div class="s-note">Title has no service, audience or location. The description is good, but the title is what people read first.</div>
+</div>
+<div class="serp">
+  <div class="s-url">gsgsol.com › cmmc</div><div class="s-title">CMMC Assessment &amp; Remediation Services - GSG</div>
+  <div class="s-desc"><mark>OverviewWith</mark> the evolving requirements of the U.S. Department of Defense under CMMC 2.0, organizations within the Defense Industrial Base (DIB) must demonstrate...</div>
+  <div class="s-note">Description is pulled automatically from the page body, with words run together.</div>
+</div>
+<div class="two">
+<div class="code"><div class="mono-l">STRUCTURED DATA ON THE HOMEPAGE</div><pre>{
+  "@type": "Organization",
+  "name": <mark>"Global"</mark>,
+  "url": "https://gsgsol.com/"
+}</pre><div class="s-note">No logo, address, phone, founding year or LinkedIn. Google is told the company is called "Global".</div></div>
+<div class="code"><div class="mono-l">OLD DOMAIN STILL IN USE</div><pre>globalsolgroup.com/wp-content/...
+  <mark>11</mark> references on the homepage
+info@<mark>globalsolgroup.com</mark>
+  in the header and on About</pre><div class="s-note">Images and email still point to the previous domain.</div></div>
+</div>
+<div class="fl two-col"><div class="fi"><b class="num static">1</b><div><div class="fi-t">Generic title tags on every page <span class="sev sev-high">High</span></div><div class="fi-d">&quot;Page name - GSG&quot; pattern across the site.</div></div></div><div class="fi"><b class="num static">2</b><div><div class="fi-t">Old domain in images and email <span class="sev sev-high">High</span></div><div class="fi-d">Splits trust signals between two domains.</div></div></div><div class="fi"><b class="num static">3</b><div><div class="fi-t">Auto-generated descriptions <span class="sev sev-medium">Medium</span></div><div class="fi-d">Inner pages show cut-off body text in Google.</div></div></div><div class="fi"><b class="num static">4</b><div><div class="fi-t">Thin, wrong company schema <span class="sev sev-medium">Medium</span></div><div class="fi-d">Named &quot;Global&quot; with no contact or logo data.</div></div></div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>10</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>08 · SPEED AND CODE</div>
+<h2>Years of plugins, <span class="hl">all loading at once.</span></h2>
+<p class="body">Everything the homepage downloads before a visitor can use it. Each layer was likely added for a good reason; together they slow the site down.</p>
+<div class="big3"><div><b>28</b><span>Scripts</span></div><div><b>19</b><span>Stylesheets</span></div><div><b>99</b><span>Images</span></div></div>
+<div class="mono-l mt">THE SAME JOB, DONE TWICE OR THREE TIMES</div>
+<table class="tbl libs"><tr><td><b>jQuery</b></td><td><span class="pill">2 versions</span></td><td>2.2.4 from a CDN and 3.7.1 from WordPress</td></tr><tr><td><b>Google Tag Manager</b></td><td><span class="pill">2 containers</span></td><td>GTM-M7S5TLCH and GTM-P4VXC5T7, plus a separate gtag</td></tr><tr><td><b>Font Awesome</b></td><td><span class="pill">3 copies</span></td><td>A kit, version 4.7 from Elementor, and a plugin copy</td></tr><tr><td><b>Fonts</b></td><td><span class="pill">2 families</span></td><td>Inter and Poppins</td></tr><tr><td><b>Widgets</b></td><td><span class="pill">4 overlays</span></td><td>Tidio chat, UserWay, sticky buttons, popup plugin</td></tr><tr><td><b>Images</b></td><td><span class="pill">0 lazy-loaded</span></td><td>All 99 load before the visitor scrolls</td></tr></table>
+<div class="alert"><div class="mono-l">BOT PROTECTION</div>During our review, several pages (AI Services, Managed Security Services, Contact Us, Blog) and two sitemap files returned <b>"503 Service Unavailable"</b> or a <b>"Please wait while your request is being verified"</b> screen. This is the host's bot protection. It keeps bad traffic out, but set too strictly it can also stop Google, AI search tools and some agency networks from reading the site.</div>
+<div class="why"><div class="why-l">WHY IT MATTERS</div><div class="why-t">Federal and state networks are often filtered and slower than home broadband. Every extra script is another chance for a page to stall, or for a security tool to block it.</div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>11</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>09 · CONTENT ACCURACY</div>
+<h2>The same facts, <span class="hl">told differently on different pages.</span></h2>
+<p class="body">Evaluators compare. When numbers don't match, they start to doubt the rest.</p>
+<table class="cmp">
+<tr><th></th><th>Homepage</th><th>About page</th></tr>
+<tr><td>Federal agencies served</td><td class="x">25+</td><td class="x">35+</td></tr>
+<tr><td>State and local agencies</td><td class="x">100+</td><td class="x">150+</td></tr>
+<tr><td>Projects</td><td>150+</td><td>150+ active</td></tr>
+<tr><td>Contact email</td><td class="x">info@gsgsol.com (footer)<br>info@globalsolgroup.com (header)</td><td class="x">info@globalsolgroup.com</td></tr>
+<tr><td>Offices</td><td>Madison Heights, Herndon, Boston</td><td class="x">Adds Tallahassee, FL</td></tr>
+</table>
+<div class="mono-l mt">AS WRITTEN ON THE SITE</div>
+<div class="typos">
+  <div><s>ISO 270001</s><span>About page, should read ISO 27001</span></div>
+  <div><s>ISO 9000</s><span>About text, but ISO 9001 in the certificate list</span></div>
+  <div><s>Why Choose GSG? × 2</s><span>CMMC page, the second sits above the audience list</span></div>
+  <div><s>Who We Serve</s><span>CMMC page, heading with nothing under it</span></div>
+  <div><s>Certified Third- / Party</s><span>CMMC page, sentence broken mid-line from a PDF paste</span></div>
+  <div><s>Bus: 313.397.8311</s><span>Footer on every page</span></div>
+  <div><s>Powered by EssentialPlugin</s><span>Plugin credit link in a popup on About</span></div>
+  <div><s>We have worked for... × 3</s><span>Homepage, same heading on three different sections</span></div>
+</div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>12</span></footer>
+</section><section class="page ">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content">
+<div class="tag"><i></i>10 · ENQUIRIES AND CONVERSION</div>
+<h2>Three buyers. <span class="hl">One "Read More" for all.</span></h2>
+<div class="buyers"><div class="buyer"><div class="b-h">Federal contracting officer</div><div class="mono-l">LOOKS FOR</div><ul><li>Socio-economic status (8(a), WOSB)</li><li>Contract vehicles and numbers</li><li>UEI, CAGE, NAICS</li><li>Past performance</li></ul><div class="mono-l">FINDS TODAY</div><p>Logos without labels, a nested menu, no capability statement on the homepage.</p></div><div class="buyer"><div class="b-h">State and local IT leader</div><div class="mono-l">LOOKS FOR</div><ul><li>Cooperative contracts (OMNIA, NCPA, Texas)</li><li>Similar agencies served</li><li>Cyber and compliance help</li><li>A quick way to talk</li></ul><div class="mono-l">FINDS TODAY</div><p>Contract pages mixed into one long menu, and a generic &quot;Send Message&quot; form.</p></div><div class="buyer"><div class="b-h">Enterprise security team</div><div class="mono-l">LOOKS FOR</div><ul><li>SOC 2, ISO 27001, CMMC Level 2</li><li>24x7 SOC/NOC details</li><li>CMMC readiness for suppliers</li><li>Response times</li></ul><div class="mono-l">FINDS TODAY</div><p>Strong CMMC page, but the SOC/NOC story and enterprise clients are buried on About.</p></div></div>
+<div class="fl two-col"><div class="fi"><b class="num static">1</b><div><div class="fi-t">No primary call to action <span class="sev sev-high">High</span></div><div class="fi-d">Hero, services and about blocks all end in &quot;Read More&quot;.</div></div></div><div class="fi"><b class="num static">2</b><div><div class="fi-t">No capability statement on the homepage <span class="sev sev-high">High</span></div><div class="fi-d">The one document contracting officers ask for first.</div></div></div><div class="fi"><b class="num static">3</b><div><div class="fi-t">Forms ask for no context <span class="sev sev-medium">Medium</span></div><div class="fi-d">Name, email and message only, so every enquiry is routed by hand.</div></div></div><div class="fi"><b class="num static">4</b><div><div class="fi-t">Resources are scattered <span class="sev sev-low">Low</span></div><div class="fi-d">Brochures, flipbook, newsletters and events have no single home.</div></div></div></div>
+<div class="why"><div class="why-l">WHY IT MATTERS</div><div class="why-t">A clear next step for each buyer turns visits into enquiries. Today the site relies on visitors working out the path for themselves.</div></div>
+</div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>13</span></footer>
+</section><section class="page dense">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content"><div class="tag"><i></i>FULL ISSUE REGISTER</div><h2>All 55 issues, <span class="hl">most serious first.</span></h2><table class="reg"><tr><th>#</th><th>Severity</th><th>Issue</th><th>Area</th></tr><tr><td class="mono">01</td><td><span class="sev sev-critical">Critical</span></td><td><b>Hero headline says nothing about what GSG does</b><div class="rd">The first thing visitors read is &quot;Welcome to GSG&quot; with a &quot;Read More&quot; button.</div></td><td class="ar">First impression</td></tr><tr><td class="mono">02</td><td><span class="sev sev-critical">Critical</span></td><td><b>Credentials are not stated in words on the homepage</b><div class="rd">8(a), WOSB, EDWOSB, CMMC Level 2, ISO 27001, CMMI ML3 and SOC 2 Type II appear only as four unlabelled logos.</div></td><td class="ar">First impression</td></tr><tr><td class="mono">03</td><td><span class="sev sev-critical">Critical</span></td><td><b>91 of 99 homepage images have no alt text</b><div class="rd">Screen readers cannot describe client logos, certifications or service images.</div></td><td class="ar">Accessibility</td></tr><tr><td class="mono">04</td><td><span class="sev sev-high">High</span></td><td><b>Contract vehicles are missing from the homepage</b><div class="rd">STARS III, OASIS+, SEWP VI, GSA MAS, SeaPort NxG and FAA eFAST are only reachable through a nested menu.</div></td><td class="ar">First impression</td></tr><tr><td class="mono">05</td><td><span class="sev sev-high">High</span></td><td><b>Lead service lines are missing from the homepage</b><div class="rd">About lists AI and Data Solutions and Managed IT as core lines. The homepage services block shows neither.</div></td><td class="ar">First impression</td></tr><tr><td class="mono">06</td><td><span class="sev sev-high">High</span></td><td><b>Five-slide hero carousel with a dead button</b><div class="rd">The Salesforce slide&#x27;s Read More has no link.</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">07</td><td><span class="sev sev-high">High</span></td><td><b>&quot;More Services&quot; button goes nowhere</b><div class="rd">It links to &quot;#&quot;.</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">08</td><td><span class="sev sev-high">High</span></td><td><b>About 40 links in the main menu</b><div class="rd">Services, contract numbers, events and a single proposal share one list.</div></td><td class="ar">Navigation and structure</td></tr><tr><td class="mono">09</td><td><span class="sev sev-high">High</span></td><td><b>13 pages cover 6 duplicate topics</b><div class="rd">AI, Cybersecurity, About, Laserfiche, ServiceNow and Salesforce each have two or three competing pages.</div></td><td class="ar">Navigation and structure</td></tr><tr><td class="mono">10</td><td><span class="sev sev-high">High</span></td><td><b>Test and old pages are public</b><div class="rd">/digital-transformation-test-page/, /our-services-old/ and /accessdoc-prototype/ are in the sitemap.</div></td><td class="ar">Navigation and structure</td></tr><tr><td class="mono">11</td><td><span class="sev sev-high">High</span></td><td><b>No H1 heading and a broken heading order</b><div class="rd">Headings jump from H2 to H4; the only H3 is &quot;Contact Form&quot;.</div></td><td class="ar">Accessibility</td></tr><tr><td class="mono">12</td><td><span class="sev sev-high">High</span></td><td><b>An overlay widget stands in for real fixes</b><div class="rd">UserWay loads on every page. Overlays do not make a site conformant on their own.</div></td><td class="ar">Accessibility</td></tr><tr><td class="mono">13</td><td><span class="sev sev-high">High</span></td><td><b>Title tags carry no search terms</b><div class="rd">&quot;Home - GSG&quot;, &quot;About GSG - GSG&quot;: no service, audience or location.</div></td><td class="ar">Search visibility</td></tr><tr><td class="mono">14</td><td><span class="sev sev-high">High</span></td><td><b>Old domain still in use</b><div class="rd">Images load from globalsolgroup.com on the homepage, About and CMMC pages.</div></td><td class="ar">Search visibility</td></tr><tr><td class="mono">15</td><td><span class="sev sev-high">High</span></td><td><b>Mobile performance score 56</b><div class="rd">Google PageSpeed Insights; desktop scores 61.</div></td><td class="ar">Speed and code</td></tr><tr><td class="mono">16</td><td><span class="sev sev-high">High</span></td><td><b>28 scripts and 19 stylesheets on the homepage</b><div class="rd">Chat, accessibility overlay, flipbook, sticky buttons and analytics all load up front.</div></td><td class="ar">Speed and code</td></tr><tr><td class="mono">17</td><td><span class="sev sev-high">High</span></td><td><b>None of the 99 images are lazy-loaded</b><div class="rd">Every logo and photo downloads before the visitor scrolls.</div></td><td class="ar">Speed and code</td></tr><tr><td class="mono">18</td><td><span class="sev sev-high">High</span></td><td><b>Different numbers on different pages</b><div class="rd">Homepage: 25+ federal, 100+ state and local. About: 35+ federal, 150+ state and local.</div></td><td class="ar">Content accuracy</td></tr></table></div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>14</span></footer>
+</section><section class="page dense">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content"><div class="tag"><i></i>FULL ISSUE REGISTER, 2 OF 3</div><table class="reg"><tr><th>#</th><th>Severity</th><th>Issue</th><th>Area</th></tr><tr><td class="mono">19</td><td><span class="sev sev-high">High</span></td><td><b>No primary call to action</b><div class="rd">Hero, services and about blocks all end in &quot;Read More&quot;.</div></td><td class="ar">Enquiries and conversion</td></tr><tr><td class="mono">20</td><td><span class="sev sev-high">High</span></td><td><b>One path for three different buyers</b><div class="rd">Federal, state and local, and enterprise buyers all get the same page and form.</div></td><td class="ar">Enquiries and conversion</td></tr><tr><td class="mono">21</td><td><span class="sev sev-high">High</span></td><td><b>No capability statement on the homepage</b><div class="rd">Contracting officers look for UEI, CAGE, NAICS and contract numbers on one page.</div></td><td class="ar">Enquiries and conversion</td></tr><tr><td class="mono">22</td><td><span class="sev sev-medium">Medium</span></td><td><b>Hero text sits on a busy photo</b><div class="rd">White headline over a person and a server rack, with low contrast on mobile.</div></td><td class="ar">First impression</td></tr><tr><td class="mono">23</td><td><span class="sev sev-medium">Medium</span></td><td><b>Proof points are scattered</b><div class="rd">Since 2003, 60+ CMMC engagements, a 24x7 U.S. SOC/NOC and a 10,000 sq ft HQ never appear together.</div></td><td class="ar">First impression</td></tr><tr><td class="mono">24</td><td><span class="sev sev-medium">Medium</span></td><td><b>Desktop menu breaks onto two lines</b><div class="rd">&quot;Events&quot; drops below the rest of the menu at standard laptop width.</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">25</td><td><span class="sev sev-medium">Medium</span></td><td><b>Same heading used three times</b><div class="rd">Clients, Certificates and Solution Partners all say &quot;We have worked for various organizations which include Federal, State and City Governments.&quot;</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">26</td><td><span class="sev sev-medium">Medium</span></td><td><b>20+ testimonials locked in one slider</b><div class="rd">Strong quotes from USDA, U.S. Air Force, GSA Region 4 and Naval hospitals, some longer than 200 words.</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">27</td><td><span class="sev sev-medium">Medium</span></td><td><b>Too many things compete for attention</b><div class="rd">Two contact forms, a chat widget, an accessibility widget and sticky side buttons on one page.</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">28</td><td><span class="sev sev-medium">Medium</span></td><td><b>Accessibility button covers text on mobile</b><div class="rd">The floating icon sits on top of the About paragraph.</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">29</td><td><span class="sev sev-medium">Medium</span></td><td><b>Six main sections have no overview page</b><div class="rd">Services, Cybersecurity, Contract Vehicle, Federal Government, State and Local Government and Careers only open a dropdown. A /cybersecurity/ overview page exists but the menu does not link to it.</div></td><td class="ar">Navigation and structure</td></tr><tr><td class="mono">30</td><td><span class="sev sev-medium">Medium</span></td><td><b>One-off items in the global menu</b><div class="rd">&quot;Proposal #25-106&quot; is in the main navigation; OMNIA is listed twice.</div></td><td class="ar">Navigation and structure</td></tr><tr><td class="mono">31</td><td><span class="sev sev-medium">Medium</span></td><td><b>Login, quote and form pages are submitted to Google</b><div class="rd">12 utility pages such as /login/, /register/ and /quote-template/.</div></td><td class="ar">Navigation and structure</td></tr><tr><td class="mono">32</td><td><span class="sev sev-medium">Medium</span></td><td><b>Sliders and flip cards need pause and keyboard controls</b><div class="rd">Required for WCAG 2.2 AA; not verified on the current build.</div></td><td class="ar">Accessibility</td></tr><tr><td class="mono">33</td><td><span class="sev sev-medium">Medium</span></td><td><b>Text captcha on the contact form</b><div class="rd">Can block users with visual or cognitive impairments.</div></td><td class="ar">Accessibility</td></tr><tr><td class="mono">34</td><td><span class="sev sev-medium">Medium</span></td><td><b>Auto-generated meta descriptions</b><div class="rd">The CMMC page shows &quot;OverviewWith the evolving requirements...&quot; with words run together.</div></td><td class="ar">Search visibility</td></tr><tr><td class="mono">35</td><td><span class="sev sev-medium">Medium</span></td><td><b>Company schema names GSG &quot;Global&quot;</b><div class="rd">No logo, address, phone, founding date or social profiles in the structured data.</div></td><td class="ar">Search visibility</td></tr><tr><td class="mono">36</td><td><span class="sev sev-medium">Medium</span></td><td><b>Bot protection blocks some requests</b><div class="rd">Several pages and sitemap files returned &quot;503 Service Unavailable&quot; or a verification screen. Set too strictly, this can also block Google and AI search tools.</div></td><td class="ar">Speed and code</td></tr><tr><td class="mono">37</td><td><span class="sev sev-medium">Medium</span></td><td><b>Two versions of jQuery</b><div class="rd">2.2.4 from a CDN and 3.7.1 from WordPress.</div></td><td class="ar">Speed and code</td></tr></table></div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>15</span></footer>
+</section><section class="page dense">
+<header class="chrome"><img class="logo-s" src="logo.png"><span class="eyebrow">WEBSITE AUDIT</span></header>
+<div class="content"><div class="tag"><i></i>FULL ISSUE REGISTER, 3 OF 3</div><table class="reg"><tr><th>#</th><th>Severity</th><th>Issue</th><th>Area</th></tr><tr><td class="mono">38</td><td><span class="sev sev-medium">Medium</span></td><td><b>Two Tag Manager containers plus gtag</b><div class="rd">Duplicate tracking can double-count visits.</div></td><td class="ar">Speed and code</td></tr><tr><td class="mono">39</td><td><span class="sev sev-medium">Medium</span></td><td><b>Two contact email domains</b><div class="rd">Header and About use info@globalsolgroup.com; footer uses info@gsgsol.com.</div></td><td class="ar">Content accuracy</td></tr><tr><td class="mono">40</td><td><span class="sev sev-medium">Medium</span></td><td><b>Certification typos</b><div class="rd">&quot;ISO 270001&quot; on About; &quot;ISO 9000&quot; in text but ISO 9001 in the list.</div></td><td class="ar">Content accuracy</td></tr><tr><td class="mono">41</td><td><span class="sev sev-medium">Medium</span></td><td><b>CMMC page heading errors</b><div class="rd">&quot;Why Choose GSG?&quot; appears twice; &quot;Who We Serve&quot; has nothing under it.</div></td><td class="ar">Content accuracy</td></tr><tr><td class="mono">42</td><td><span class="sev sev-medium">Medium</span></td><td><b>Forms ask for no context</b><div class="rd">Name, email and message only: no service or agency type, so routing is manual.</div></td><td class="ar">Enquiries and conversion</td></tr><tr><td class="mono">43</td><td><span class="sev sev-low">Low</span></td><td><b>Large empty gap under the hero on mobile</b><div class="rd">Visitors scroll through blank space before any content.</div></td><td class="ar">Homepage experience</td></tr><tr><td class="mono">44</td><td><span class="sev sev-low">Low</span></td><td><b>Job posts from 2023 are still listed</b><div class="rd">Help Desk Technician, BSA Administrator, Marketing Strategist.</div></td><td class="ar">Navigation and structure</td></tr><tr><td class="mono">45</td><td><span class="sev sev-low">Low</span></td><td><b>Social share name reads &quot;GSG -&quot;</b><div class="rd">The Open Graph site name has a stray dash.</div></td><td class="ar">Search visibility</td></tr><tr><td class="mono">46</td><td><span class="sev sev-low">Low</span></td><td><b>Legacy and obsolete tags</b><div class="rd">A link to /cybersmart.php and a meta keywords tag that search engines ignore.</div></td><td class="ar">Search visibility</td></tr><tr><td class="mono">47</td><td><span class="sev sev-low">Low</span></td><td><b>22 testimonials each sit on their own thin page</b><div class="rd">One quote per page, all listed for Google since July 2023.</div></td><td class="ar">Search visibility</td></tr><tr><td class="mono">48</td><td><span class="sev sev-low">Low</span></td><td><b>Three icon libraries and two font families</b><div class="rd">Font Awesome loads three times; Inter and Poppins both load.</div></td><td class="ar">Speed and code</td></tr><tr><td class="mono">49</td><td><span class="sev sev-low">Low</span></td><td><b>Logo carousels load every logo twice</b><div class="rd">Doubles image requests on the homepage.</div></td><td class="ar">Speed and code</td></tr><tr><td class="mono">50</td><td><span class="sev sev-low">Low</span></td><td><b>Text pasted from PDFs</b><div class="rd">Sentences break mid-line, e.g. &quot;Certified Third- / Party Assessment Organization&quot;.</div></td><td class="ar">Content accuracy</td></tr><tr><td class="mono">51</td><td><span class="sev sev-low">Low</span></td><td><b>Footer labels the phone number &quot;Bus:&quot;</b><div class="rd">Visible on every page.</div></td><td class="ar">Content accuracy</td></tr><tr><td class="mono">52</td><td><span class="sev sev-low">Low</span></td><td><b>Plugin credit link on About</b><div class="rd">A popup shows &quot;Powered by EssentialPlugin&quot;.</div></td><td class="ar">Content accuracy</td></tr><tr><td class="mono">53</td><td><span class="sev sev-low">Low</span></td><td><b>Office list differs between pages</b><div class="rd">About names Tallahassee, FL; the footer lists Herndon and Boston only.</div></td><td class="ar">Content accuracy</td></tr><tr><td class="mono">54</td><td><span class="sev sev-low">Low</span></td><td><b>Brochures and newsletters are scattered</b><div class="rd">Flipbook, PDF links and separate newsletter pages, with no resource hub.</div></td><td class="ar">Enquiries and conversion</td></tr><tr><td class="mono">55</td><td><span class="sev sev-low">Low</span></td><td><b>Events are buried under Careers</b><div class="rd">Pages exist for GMIS, GridSecCon 2026 and the TAGITM Regional Roadshow.</div></td><td class="ar">Enquiries and conversion</td></tr></table><div class="sevkey"><div><span class="sev sev-critical">Critical</span> Stops buyers or creates compliance risk now</div><div><span class="sev sev-high">High</span> Costs visibility, trust or enquiries</div><div><span class="sev sev-medium">Medium</span> Weakens the experience</div><div><span class="sev sev-low">Low</span> Polish and housekeeping</div></div></div>
+<footer class="foot"><span>MAGOLABS.IN</span><span>GSGSOL.COM AUDIT</span><span>16</span></footer>
+</section><section class="page close">
+<div class="cover-top"><img class="logo-l" src="logo.png"><span class="eyebrow">WEBSITE AUDIT · SUMMARY</span></div>
+<div class="close-main">
+  <h2>GSG has already done the hard part.<br><span class="hl">The website needs to catch up.</span></h2>
+  <p class="lead">More than 20 years of delivery, 13 certifications and status designations, 13 contract vehicles and programs and glowing agency testimonials. Today, a visitor has to dig to find any of it.</p>
+  <div class="sum3">
+    <div><b>3</b><span>Critical issues</span></div>
+    <div><b>18</b><span>High-impact issues</span></div>
+    <div><b>55</b><span>Issues in total</span></div>
+  </div>
+  <div class="next"><div class="mono-l">NEXT STEP</div>Our proposal for the new gsgsol.com, with approach, timeline and a free concept homepage, follows separately. We would be glad to walk you through this audit on a call.</div>
+</div>
+<div class="contact">
+  <div><span>PREPARED BY</span>Burhanuddin Kapasi, Founder, Mago Labs</div>
+  <div><span>EMAIL</span>burhan@magolabs.in</div>
+  <div><span>PHONE / WHATSAPP</span>+91 90992 45605</div>
+  <div><span>WEB</span>magolabs.in</div>
+</div>
+<div class="fine">This audit is based on the public website gsgsol.com, its XML sitemap and page code, reviewed on 1 December 2026, and Google PageSpeed Insights results supplied for the same date. Scores out of 10 are Mago Labs' assessment.</div>
+</section><script>
+function fit(){var w=Math.min(1,(window.innerWidth-16)/794);document.querySelectorAll('.page').forEach(function(p){p.style.zoom=w;});}
+window.addEventListener('resize',fit);fit();
+</script></body></html>
